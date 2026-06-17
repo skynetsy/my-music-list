@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古典音乐私房歌单</title>
+    <!-- 引入 Tailwind CSS 用于布局 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入优雅的 Google 衬线字体（Noto Serif） -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Serif SC', Georgia, serif;
+            background-color: #FDFBF7; /* 温暖的羊皮纸色 */
+            color: #2C2520; 
+        }
+        .gold-border {
+            border-color: #C5A880; 
+        }
+        /* 绚丽复古花卉顶部背景墙 */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(253, 251, 247, 0.3) 0%, #FDFBF7 95%), url('35479210_233832035133_4.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        /* 隐藏原生滚动条但保持功能 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- 顶部绚丽页头区域 -->
+    <div class="hero-bg pt-20 pb-12 px-4 sm:px-6 lg:px-8 shadow-inner">
+        <header class="text-center max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8">
+            
+            <!-- 左侧/中间标题文字 -->
+            <div class="text-center md:text-left">
+                <div class="inline-block border-b gold-border pb-2 mb-3">
+                    <span class="text-xs tracking-widest text-amber-800 font-bold uppercase">Personal Collection</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold tracking-wide text-amber-950 mb-4 drop-shadow-sm">古典音乐私房随笔</h1>
+                <p class="text-base text-stone-800 italic font-medium">“音乐是流动的建筑，建筑是凝固的音乐。”</p>
+            </div>
+
+            <!-- 右侧引入精美的水彩小提琴手绘 -->
+            <div class="w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-xl animate-pulse" style="animation-duration: 4s;">
+                <img src="水彩小提琴和万寿菊花手绘图-277950283.jpg.webp" alt="Violin" class="w-full h-full object-contain">
+            </div>
+        </header>
+    </div>
+
+    <!-- 雅致美观的智能化多维索引查找栏 -->
+    <section class="max-w-5xl mx-auto w-full px-6 mb-12">
+        <div class="bg-white/80 backdrop-blur-md p-6 rounded-xl shadow-md border border-amber-100 flex flex-col md:flex-row gap-6 items-center justify-between">
+            
+            <!-- 横轴乐派分类页签（色彩触感） -->
+            <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto no-scrollbar">
+                <button onclick="filterPeriod('all')" id="btn-all" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 bg-amber-900 text-amber-50 shadow-sm">
+                    全部大师谱系
+                </button>
+                <button onclick="filterPeriod('巴洛克')" id="btn-巴洛克" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 bg-stone-100 text-stone-700 hover:bg-amber-100">
+                    巴洛克金 (Bach/Vivaldi)
+                </button>
+                <button onclick="filterPeriod('古典主义')" id="btn-古典主义" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 bg-stone-100 text-stone-700 hover:bg-amber-100">
+                    古典纯粹 (Mozart/Beethoven/Haydn)
+                </button>
+                <button onclick="filterPeriod('浪漫主义')" id="btn-浪漫主义" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 bg-stone-100 text-stone-700 hover:bg-amber-100">
+                    浪漫绚丽 (Chopin/Mendelssohn/Brahms/Dvorak/Tchaikovsky)
+                </button>
+            </div>
+
+            <!-- 雅致检索输入框 -->
+            <div class="relative w-full md:w-64">
+                <input type="text" id="musicSearch" oninput="searchMusic()" placeholder="寻找作曲家、曲目或流派..." 
+                       class="w-full pl-4 pr-10 py-2 rounded-lg border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-700 bg-amber-50/50 text-sm italic">
+                <span class="absolute right-3 top-2.5 text-amber-700 opacity-60">🔍</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主体曲目列表 -->
+    <main id="tracksContainer" class="max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6 pb-20">
+        
+        <!-- 曲目卡片 1 - 巴洛克 -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-amber-500 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="巴洛克" data-keywords="巴赫 哥德堡变奏曲 bach">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-amber-500/10 text-amber-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-amber-500/30">巴洛克时期</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">J.S. Bach</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">哥德堡变奏曲</h2>
+                <p class="text-sm text-amber-700 font-medium mb-4">约翰·塞巴斯蒂安·巴赫</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “宛如深夜里的一场静谧对话，三十个变奏里藏着宇宙的严谨与诗意。失眠时的最佳良药。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=15ezpwCHtJs" target="_blank" class="w-full text-center bg-amber-500 hover:bg-amber-600 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-amber-500/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 2 - 古典主义 (莫扎特21) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-emerald-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="古典主义" data-keywords="莫扎特 第21号钢琴协奏曲 mozart">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-emerald-600/10 text-emerald-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-emerald-600/30">古典主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">W.A. Mozart</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">第21号钢琴协奏曲</h2>
+                <p class="text-sm text-emerald-800 font-medium mb-4">沃尔夫冈·阿玛多伊斯·莫扎特</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “特别是第二乐章，行板如歌。琴音响起时，窗外的阳光仿佛都有了形状，纯净到让人想落泪。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=df-eLmaInOU" target="_blank" class="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-emerald-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 3 - 浪漫主义 (肖邦夜曲9-2) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="肖邦 夜曲 chopin nocturne">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">F. Chopin</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">夜曲 Op.9 No.2</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">弗里德里克·肖邦</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “属于肖邦特有的忧郁与浪漫，像是月光洒在波光粼粼的水面上，有条不紊却又含情脉脉。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=9E6b3swbnWg" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+        
+        <!-- 曲目卡片 4 - 古典主义 (悲怆) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-emerald-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="古典主义" data-keywords="贝多芬 悲怆 奏鸣曲 beethoven">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-emerald-600/10 text-emerald-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-emerald-600/30">古典主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">L. van Beethoven</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">第8号钢琴奏鸣曲《悲怆》</h2>
+                <p class="text-sm text-emerald-800 font-medium mb-4">路德维希·凡·贝多芬</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “第一乐章沉重而激昂，但第二乐章的如歌行板一响起，所有的痛苦都变成了最温柔的抚慰。这是深夜里最懂人心的旋律。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=SrcOcKYQX3c" target="_blank" class="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-emerald-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 5 - 古典主义 (贝多芬小协) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-emerald-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="古典主义" data-keywords="贝多芬 d大调小提琴协奏曲 beethoven violin concerto">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-emerald-600/10 text-emerald-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-emerald-600/30">古典主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">L. van Beethoven</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">D大调小提琴协奏曲 Op.61</h2>
+                <p class="text-sm text-emerald-800 font-medium mb-4">路德维希·凡·贝多芬</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “被誉为四大 violin 协奏曲之首。第一乐章中定音鼓的五下轻敲仿佛是命运的叩门，随后小提琴拉出如丝绸般甜美、宽广的旋律，充满了古典主义的宏大与高贵。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=hb0BaqptoLo&list=RDhb0BaqptoLo&start_radio=1" target="_blank" class="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-emerald-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 6 - 浪漫主义 (老柴小协) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="柴可夫斯基 d大调小提琴协奏曲 tchaikovsky d major violin concerto">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">P.I. Tchaikovsky</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">D大调小提琴协奏曲 Op.35</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">彼得·伊里奇·柴可夫斯基</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “极具俄罗斯式的深层和宏大。那是音乐与灵魂的至深对话，里面交织着欢笑中的泪水，痛苦中的美丽，绚烂而无比动人。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=2Q_DzWUvcL8&list=RD2Q_DzWUvcL8&start_radio=1" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 7 - 浪漫主义 (门德尔松小协) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="门德尔松 e小调小提琴协奏曲 mendelssohn violin concerto">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">F. Mendelssohn</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">e小调小提琴协奏曲 Op.64</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">费利克斯·门德尔松</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “甜蜜、高雅、不带一丝人间烟火的愁苦。小提琴一开场就拉出那段极其流畅的旋律，像是一阵温暖明媚的春风掠过心田，无愧为最具诗意的小协。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=PC6cPairOTA" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 8 - 浪漫主义 (勃拉姆斯小协) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="勃拉姆斯 d大调小提琴协奏曲 brahms violin concerto">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">J. Brahms</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">D大调小提琴协奏曲 Op.77</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">约翰内斯·勃拉姆斯</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “厚重、深沉，甚至带着点德意志克制的孤独。它不追求花哨的技巧炫耀，而是把琴音揉进宏大的交响乐交织中，像一杯越品越香的浓醇黑咖啡。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=2o3_rEjCOw8" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 9 - 浪漫主义 (德沃夏克大协) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="德沃夏克 b小调大提琴协奏曲 dvorak cello concerto">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">A. Dvořák</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">B小调大提琴协奏曲 Op.104</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">安东宁·德沃夏克</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “大提琴那深沉宽广的音色一出来，浓浓的思乡之情扑面而来。不仅有新大陆的宏大开拓感，更有对故土最细腻动人的低语，百听不厌。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=U_yxtaeFuEQ" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 10 - 古典主义 (莫扎特小协2) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-emerald-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="古典主义" data-keywords="莫扎特 d大调第二号小提琴协奏曲 mozart violin concerto k211">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-emerald-600/10 text-emerald-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-emerald-600/30">古典主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">W.A. Mozart</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">D大调第二号小提琴协奏曲 K.211</h2>
+                <p class="text-sm text-emerald-800 font-medium mb-4">沃尔夫冈·阿玛多伊斯·莫扎特</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “充满了十九岁莫扎特的灵动与朝气。旋律像断了线的珍珠一样晶莹剔透，干净利落的法式风格，听完让人心情格外晴朗。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=VqXslZsdZG4" target="_blank" class="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-emerald-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 11 - 浪漫主义 (肖邦夜曲9-1) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="肖邦 降b小调夜曲 chopin nocturne op9 no1">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">F. Chopin</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">降B小调夜曲 Op.9 No.1</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">弗里德里克·肖邦</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “这才是属于深夜第一条静谧的河流。略带伤感的左手伴奏衬托出右手梦幻般的旋律，像是在黑暗中独自点燃的一支蜡烛，微微摇曳。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=t-JD2bnNQvY" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 12 - 浪漫主义 (肖邦夜曲9-2重聚) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="肖邦 降e大调第二号夜曲 chopin nocturne op9 no2">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">F. Chopin</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">降E大调第二号夜曲 Op.9 No.2</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">弗里德里克·肖邦</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “最为世人熟知的经典。琴键在指尖下流淌出如丝般顺滑的爱意，优雅、从容，听着它，整个人仿佛被包裹在天鹅绒般的夜色里。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=KLzYwT9YT-c" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 13 - 浪漫主义 (肖邦摇篮曲) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="肖邦 降d大调摇篮曲 chopin berceuse op57">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">F. Chopin</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">降D大调摇篮曲 Op.57</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">弗里德里克·肖邦</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “固定不动的左手低音仿佛摇篮轻微的晃动，右手则化作满天落下的繁星，变奏极尽精巧空灵。这是写给成年人的一场最安宁的梦境。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=FZtBwlxL0Aw" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 14 - 浪漫主义 (肖邦英雄) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="浪漫主义" data-keywords="肖邦 降a大调波兰舞曲 英雄 chopin polonaise op53 hero">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">浪漫主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">F. Chopin</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">降A大调波兰舞曲《英雄》 Op.53</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">弗里德里克·肖邦</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “病弱的肖邦体内爆发出了惊人的家国情怀。那气势磅礴的八度下行，如同千军万马奔腾而来，是骨子里永不屈服的英雄气概。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=bvNx9qYl_cs" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 曲目卡片 15 - 古典主义 (海顿大协) -->
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-emerald-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-period="古典主义" data-keywords="海顿 c大调第一号大提琴协奏曲 haydn cello concerto">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-emerald-600/10 text-emerald-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-emerald-600/30">古典主义</span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">F.J. Haydn</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">C大调第一号大提琴协奏曲 Hob.VIIb:1</h2>
+                <p class="text-sm text-emerald-800 font-medium mb-4">弗朗茨·约瑟夫·海顿</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “曾尘封两百年的神作。大提琴一改往常的深沉，反而跳跃出一种宫廷式的典雅与明快，丝毫不显笨重，充满了平衡、秩序与生机。”
+                </p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=JGBZIfaxfrM" target="_blank" class="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-emerald-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+
+        <!-- 
+        ======================================================================
+        🎼 【封印在底部的：隐藏版教程和干净积木模版】
+        💡 它们被包裹在特殊符号中，你在 BBEdit 里能看到，但网页浏览器会彻底无视它们！
+        ======================================================================
+        
+        📌 【防错核心指南】：
+        1. 必须改：data-period="浪漫主义" ➔ 里面的字必须跟顶部的分类按钮一模一样（只能填：巴洛克、古典主义 或 浪漫主义）。不能加任何【】括号。
+        2. 必须改：data-keywords="这里填搜索词" ➔ 用于搜索框，可以填中英文关键词，用空格隔开。
+        3. 双引号：在 BBEdit 里修改时，请直接鼠标双击选中文字进行修改。千万不要把两侧直直的英文双引号 "" 删掉。
+
+        👇 下次想加第 16 首，直接复制下方这块积木，粘贴到 </main> 的正上方：
+        
+        <!-- 新曲目卡片开始 ➔
+        <div class="track-card bg-white p-6 rounded-xl shadow-md border-t-4 border-rose-600 border-x border-b border-stone-200 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1" 
+             data-period="浪漫主义" 
+             data-keywords="作曲家名字 乐曲名 英文名">
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] bg-rose-600/10 text-rose-800 font-bold px-2.5 py-1 rounded-full uppercase tracking-widest border border-rose-600/30">
+                        浪漫主义
+                    </span>
+                    <span class="text-xs font-bold tracking-wide text-stone-400">英文名字缩写</span>
+                </div>
+                <h2 class="text-xl font-bold text-stone-800 mb-1">乐曲正标题</h2>
+                <p class="text-sm text-rose-700 font-medium mb-4">作曲家中文名</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic mb-6">
+                    “在这里写下你听这首歌时的私房随笔或乐评。”
+                </p>
+            </div>
+            <a href="这里贴YouTube的播放网址" target="_blank" class="w-full text-center bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all duration-300 py-2.5 rounded-lg text-sm tracking-wider shadow-sm shadow-rose-600/20">
+                在YouTube聆听 ↗
+            </a>
+        </div>
+        <!➔ 新曲目卡片结束 -->
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="text-center text-xs text-stone-400 pb-12">
+        <p>© 2026 古典音乐随笔. 弦音不辍，乐章永存.</p>
+    </footer>
+
+    <!-- 前端交互轻量级脚本：实现丝滑搜索与分类筛选 -->
+    <script>
+        let currentPeriod = 'all';
+
+        function filterPeriod(period) {
+            currentPeriod = period;
+            
+            // 更新按钮样式
+            const buttons = ['all', '巴洛克', '古典主义', '浪漫主义'];
+            buttons.forEach(b => {
+                const btn = document.getElementById('btn-' + b);
+                if (b === period) {
+                    btn.className = "px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 bg-amber-900 text-amber-50 shadow-sm";
+                } else {
+                    btn.className = "px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 bg-stone-100 text-stone-700 hover:bg-amber-100";
+                }
+            });
+            
+            executeSearchAndFilter();
+        }
+
+        function searchMusic() {
+            executeSearchAndFilter();
+        }
+
+        function executeSearchAndFilter() {
+            const searchInput = document.getElementById('musicSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.track-card');
+
+            cards.forEach(card => {
+                const cardPeriod = card.getAttribute('data-period');
+                const cardKeywords = card.getAttribute('data-keywords');
+                
+                const matchesPeriod = (currentPeriod === 'all' || cardPeriod === currentPeriod);
+                const matchesSearch = cardKeywords.includes(searchInput);
+
+                if (matchesPeriod && matchesSearch) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
